@@ -329,7 +329,7 @@ def chart(df,symbol,tf):
     fig.add_trace(go.Scatter(x=n,y=x.rsi,customdata=labels,line=dict(color="#BB99F5"),name="RSI",showlegend=False),row=3,col=1)
     for level in (30,50,70): fig.add_hline(y=level,line_dash="dot",line_color="#46576B",row=3,col=1)
     fig.update_yaxes(range=[0,100],row=3,col=1)
-    fig.add_trace(go.Bar(x=n,y=x.hist,marker_color=np.where(x.hist>=0,UP,DOWN),name="Histogram",showlegend=False),row=4,col=1)
+    fig.add_trace(go.Bar(x=n,y=x["hist"],marker_color=np.where(x["hist"]>=0,UP,DOWN),name="Histogram",showlegend=False),row=4,col=1)
     for f,name,c in [("macd","MACD","#72A7FF"),("signal","Signal","#FFBE62")]:
         fig.add_trace(go.Scatter(x=n,y=x[f],line=dict(color=c,width=1),name=name),row=4,col=1)
     ticks=list(range(0,len(n),max(1,len(n)//6)))
