@@ -1,0 +1,5 @@
+streamlit>=1.36
+streamlit-autorefresh>=1.0.1
+websocket-client>=1.8
+python-dotenv>=1.0
+pandas>=2.2
